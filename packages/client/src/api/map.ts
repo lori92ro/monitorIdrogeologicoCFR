@@ -42,3 +42,47 @@ export async function getFilterZones(): Promise<string[]> {
 export async function getFilterRivers(): Promise<string[]> {
   return fetchApi<string[]>('/filters/rivers');
 }
+
+export interface AlertZoneFeature {
+  type: 'Feature';
+  geometry: {
+    type: 'MultiPolygon';
+    coordinates: number[][][][];
+  };
+  properties: {
+    zone_code: string;
+    zone_name: string;
+    [key: string]: unknown;
+  };
+}
+
+export interface AlertZonesGeoJSON {
+  type: 'FeatureCollection';
+  features: AlertZoneFeature[];
+}
+
+export interface RiverFeature {
+  type: 'Feature';
+  geometry: {
+    type: 'MultiLineString';
+    coordinates: number[][][];
+  };
+  properties: {
+    river_name: string;
+    segment_id: string;
+    [key: string]: unknown;
+  };
+}
+
+export interface RiversGeoJSON {
+  type: 'FeatureCollection';
+  features: RiverFeature[];
+}
+
+export async function fetchAlertZones(): Promise<AlertZonesGeoJSON> {
+  return fetchApi<AlertZonesGeoJSON>('/map/alert-zones');
+}
+
+export async function fetchRivers(): Promise<RiversGeoJSON> {
+  return fetchApi<RiversGeoJSON>('/map/rivers');
+}

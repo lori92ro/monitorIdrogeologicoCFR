@@ -18,9 +18,10 @@ interface StationMapProps {
   data: MapGeoJSON | undefined;
   isLoading: boolean;
   userLocation?: [number, number] | null;
+  onMapReady?: (map: L.Map) => void;
 }
 
-export default function StationMap({ data, isLoading, userLocation }: StationMapProps) {
+export default function StationMap({ data, isLoading, userLocation, onMapReady }: StationMapProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const clusterRef = useRef<L.MarkerClusterGroup | null>(null);
@@ -37,6 +38,7 @@ export default function StationMap({ data, isLoading, userLocation }: StationMap
     }).addTo(map);
 
     mapRef.current = map;
+    onMapReady?.(map);
 
     return () => {
       map.remove();

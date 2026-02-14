@@ -13,6 +13,7 @@ import filtersRouter from './routes/filters.js';
 import { startScheduler } from './jobs/scheduler.js';
 import { syncStations } from './jobs/syncStations.js';
 import { fetchReadingsJob } from './jobs/fetchReadings.js';
+import { fetchGeoDataJob } from './jobs/fetchGeoData.js';
 
 const app = express();
 
@@ -49,6 +50,7 @@ async function start() {
     console.log('[INIT] Running initial station sync...');
     await syncStations();
     await fetchReadingsJob();
+    await fetchGeoDataJob();
 
     // Start cron scheduler
     startScheduler();

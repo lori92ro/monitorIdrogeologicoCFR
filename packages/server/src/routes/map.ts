@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { db } from '../config/database.js';
+import { getAlertZonesGeoJSON, getMonitoredRiversGeoJSON } from '../services/geoService.js';
 
 const router = Router();
 
@@ -68,6 +69,26 @@ router.get('/stations', async (req, res, next) => {
         })),
     };
 
+    res.json(geojson);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// GET /api/map/alert-zones — GeoJSON FeatureCollection of alert zones
+router.get('/alert-zones', async (_req, res, next) => {
+  try {
+    const geojson = await getAlertZonesGeoJSON();
+    res.json(geojson);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// GET /api/map/rivers — GeoJSON FeatureCollection of monitored rivers
+router.get('/rivers', async (_req, res, next) => {
+  try {
+    const geojson = await getMonitoredRiversGeoJSON();
     res.json(geojson);
   } catch (err) {
     next(err);
