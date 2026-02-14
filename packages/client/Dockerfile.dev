@@ -1,0 +1,17 @@
+FROM node:20-alpine
+WORKDIR /app
+
+COPY package*.json ./
+COPY packages/shared/package*.json ./packages/shared/
+COPY packages/client/package*.json ./packages/client/
+COPY packages/server/package*.json ./packages/server/
+
+RUN npm install --workspace=packages/client --workspace=packages/shared
+
+COPY packages/shared/ ./packages/shared/
+COPY packages/client/ ./packages/client/
+
+EXPOSE 5173
+
+WORKDIR /app/packages/client
+CMD ["npx", "vite", "--host", "0.0.0.0"]

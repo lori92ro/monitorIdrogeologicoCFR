@@ -1,0 +1,16 @@
+{
+  "name": "monitor-idro-cfr",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/client"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev -w packages/server",
+    "dev:client": "npm run dev -w packages/client",
+    "migrate": "npm run migrate -w packages/server",
+    "build": "npm run build -w packages/shared && npm run build -w packages/server && npm run build -w packages/client"
+  }
+}

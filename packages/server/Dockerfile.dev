@@ -1,0 +1,16 @@
+FROM node:20-alpine
+WORKDIR /app
+
+COPY package*.json ./
+COPY packages/shared/package*.json ./packages/shared/
+COPY packages/server/package*.json ./packages/server/
+COPY packages/client/package*.json ./packages/client/
+
+RUN npm install --workspace=packages/server --workspace=packages/shared
+
+COPY packages/shared/ ./packages/shared/
+COPY packages/server/ ./packages/server/
+
+EXPOSE 3001
+
+CMD ["npx", "tsx", "watch", "packages/server/src/index.ts"]
